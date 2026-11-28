@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ed"><meta name="description" content="AI BODY COACH 個人肌力與飲食紀錄">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>BODY COACH</title>
+<style>
+:root{--bg:#f5f4ed;--green:#456c58;--pale:#e3ebdd;--ink:#293d32;--muted:#78877d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{padding:24px 18px 14px;display:flex;justify-content:space-between;align-items:center}h1{font-size:27px;margin:3px 0}h2{font-size:19px;margin:0 0 12px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--green);font-weight:800}.muted{color:var(--muted);font-size:13px}
+main{max-width:680px;margin:auto;padding:0 14px 90px}.hero,.panel,.stat{border-radius:20px;padding:17px;background:var(--white);margin-bottom:13px}.hero{background:var(--pale)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stat{margin:0;padding:12px;border-radius:14px}.stat b{font-size:22px;display:block;color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;border-radius:17px;padding:15px}.tile b{display:block;font-size:20px;color:var(--green);margin:5px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffef9;border-top:1px solid #e5e8df;display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;max-width:150px;background:transparent;color:var(--muted);padding:11px 4px}nav button.active{background:var(--pale);color:var(--green)}
+button{border:0;border-radius:13px;background:var(--green);color:#fff;padding:13px 15px;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:#edf1e9;color:var(--green)}button:disabled{opacity:.45}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dfe5db;border-radius:12px;background:#fff;font:inherit;color:var(--ink);margin:6px 0 12px}textarea{min-height:100px;resize:vertical}label{font-size:13px;font-weight:700}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.hidden{display:none!important}.item{padding:12px 0;border-bottom:1px solid #edf0e9}.pill{display:inline-block;border-radius:99px;background:#e5eee3;color:var(--green);padding:5px 10px;font-size:11px;font-weight:700}
+.check{display:flex;gap:10px;align-items:center;margin:12px 0}.check input{width:auto;margin:0}.notice{font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">YOUR PERSONAL FITNESS APP</div><h1>BODY COACH.</h1><div class="muted">Stronger every day.</div></div><div style="font-size:34px">🌿</div></header>
+<main>
+<section id="home">
+ <div class="hero"><span class="pill">BEGINNER · STRENGTH</span><h2 style="margin-top:12px">Let's get stronger! 💪</h2><div class="muted">16 歲｜肌力成長與健康習慣</div>
+ <div class="stats"><div class="stat"><span class="muted">身高</span><b>170</b><small>cm</small></div><div class="stat"><span class="muted">體重</span><b id="weightShow">58</b><small>kg</small></div><div class="stat"><span class="muted">年齡</span><b>16</b><small>歲</small></div></div></div>
+ <h2>Today's Overview</h2><div class="grid">
+ <div class="tile">🥗 <span class="muted">今日飲食</span><b id="mealCount">0 筆</b></div><div class="tile">🏋️ <span class="muted">今日訓練</span><b id="workoutShow">未紀錄</b></div>
+ <div class="tile">💧 <span class="muted">飲水量</span><b id="waterShow">0 ml</b></div><div class="tile">🌙 <span class="muted">睡眠</span><b id="sleepShow">未紀錄</b></div></div>
+ <div class="panel" style="margin-top:13px"><h2>每日健康習慣</h2><div id="habits"></div><div class="muted" id="habitCount"></div></div>
+ <div class="panel"><h2>快速操作</h2><button onclick="showTab('food')">＋ 記錄今天吃的食物</button> <button class="secondary" onclick="showTab('training')">記錄訓練</button></div>
+</section>
+<section id="food" class="hidden">
+ <div class="panel"><h2>Food Diary｜飲食紀錄</h2><label>餐別</label><select id="mealType"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option></select><label>吃了什麼？</label><textarea id="foodText" placeholder="例如：雞腿便當、白飯、青菜、無糖豆漿"></textarea><button onclick="addMeal()">儲存這餐</button><p class="notice">這裡會保存你輸入的文字紀錄。食物營養估算可將紀錄複製到 ChatGPT 請 AI 協助分析；本版本不會假裝具有自動照片辨識或醫療級營養計算。</p></div>
+ <div class="panel"><h2>本機飲食紀錄</h2><div id="mealList" class="muted">尚無紀錄</div></div>
+</section>
+<section id="training" class="hidden">
+ <div class="panel"><h2>Workout Tracker｜訓練紀錄</h2><label>今天的訓練</label><select id="workoutType"><option>休息日</option><option>全身 A</option><option>全身 B</option><option>全身 C</option><option>其他運動</option></select><label>訓練內容／重量／組數</label><textarea id="workoutNote" placeholder="例如：胸推機 2 組 × 10 下，使用輕重量"></textarea><label>昨晚睡眠</label><select id="sleep"><option>未紀錄</option><option>7 小時</option><option>8 小時</option><option>9 小時</option><option>10 小時</option><option>超過 10 小時</option></select><label>目前體重（選填，kg）</label><input id="weight" type="number" min="1" max="300" step=".1" placeholder="58"><div class="row"><button onclick="saveTraining()">儲存紀錄</button><button class="secondary" onclick="addWater()">＋250 ml 飲水</button></div><p class="notice">青少年訓練以動作品質、安全和恢復為先；不要追求力竭或單次最大重量。</p></div>
+ <div class="panel"><h2>最近訓練</h2><div id="trainingList" class="muted">尚無紀錄</div></div>
+</section>
+<section id="profile" class="hidden">
+ <div class="panel"><h2>My Profile</h2><p>16 歲｜男性｜170 cm｜初學者｜健身房</p><label>體重紀錄（kg）</label><input id="profileWeight" type="number" min="1" max="300" step=".1" value="58"><button onclick="saveWeight()">更新體重</button></div>
+ <div class="panel"><h2>資料管理</h2><button onclick="exportData()">匯出我的紀錄（JSON）</button> <button class="secondary" onclick="clearData()">清除本機資料</button><p class="notice">資料保存在此瀏覽器的本機儲存空間。清除瀏覽器資料或更換手機可能導致紀錄遺失，請定期匯出備份。此版本尚未提供雲端同步。</p></div>
+ <div class="panel"><h2>健康提醒</h2><p class="notice">你未滿 18 歲，請避免自行設定減脂熱量赤字或使用增肌補充品。規律三餐、均衡飲食、適當阻力訓練與每晚 8–10 小時睡眠優先。若有疼痛、頭暈或不適，停止訓練並告知家長及專業人員。</p></div>
+</section>
+</main>
+<nav><button class="active" data-tab="home" onclick="showTab('home')">⌂<br>首頁</button><button data-tab="food" onclick="showTab('food')">🥗<br>飲食</button><button data-tab="training" onclick="showTab('training')">🏋️<br>訓練</button><button data-tab="profile" onclick="showTab('profile')">☺<br>我的</button></nav>
+<script>
+const KEY='bodycoach_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"meals":[],"trainings":[],"water":0,"habits":[false,false,false,false],"weight":"58","sleep":"未紀錄"}');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function showTab(t){['home','food','training','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
+function addMeal(){let v=document.getElementById('foodText').value.trim();if(!v)return;db.meals.unshift({type:document.getElementById('mealType').value,text:v,date:new Date().toLocaleString()});document.getElementById('foodText').value='';save()}
+function saveTraining(){db.trainings.unshift({type:document.getElementById('workoutType').value,note:document.getElementById('workoutNote').value,sleep:document.getElementById('sleep').value,weight:document.getElementById('weight').value,date:new Date().toLocaleString()});db.sleep=document.getElementById('sleep').value;if(document.getElementById('weight').value)db.weight=document.getElementById('weight').value;save()}
+function addWater(){db.water+=250;save()}
+function saveWeight(){db.weight=document.getElementById('profileWeight').value||'58';save()}
+function render(){document.getElementById('mealCount').textContent=db.meals.length+' 筆';document.getElementById('workoutShow').textContent=db.trainings[0]?.type||'未紀錄';document.getElementById('waterShow').textContent=db.water+' ml';document.getElementById('sleepShow').textContent=db.sleep;document.getElementById('weightShow').textContent=db.weight;document.getElementById('profileWeight').value=db.weight;
+document.getElementById('mealList').innerHTML=db.meals.length?db.meals.map(m=>`<div class="item"><b>${esc(m.type)}</b> · ${esc(m.text)}<div class="muted">${esc(m.date)}</div></div>`).join(''):'尚無紀錄';
+document.getElementById('trainingList').innerHTML=db.trainings.length?db.trainings.slice(0,10).map(m=>`<div class="item"><b>${esc(m.type)}</b><div>${esc(m.note||'未填寫內容')}</div><div class="muted">${esc(m.date)} · 睡眠 ${esc(m.sleep)}</div></div>`).join(''):'尚無紀錄';
+document.getElementById('habits').innerHTML=['正常吃三餐','完成運動或日常活動','補充水分','睡眠充足'].map((h,i)=>`<label class="check"><input type="checkbox" ${db.habits[i]?'checked':''} onchange="db.habits[${i}]=this.checked;save()"> ${h}</label>`).join('');document.getElementById('habitCount').textContent='今日完成 '+db.habits.filter(Boolean).length+'/4'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='body-coach-backup.json';a.click();URL.revokeObjectURL(u)}
+function clearData(){if(confirm('確定清除這台裝置上的所有紀錄？請先匯出備份。')){localStorage.removeItem(KEY);location.reload()}}
+render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
